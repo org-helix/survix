@@ -1,0 +1,1 @@
+Collect responses on the phone, read them, export them as CSV. First release signed with the permanent key: export all, uninstall 0.1.0, install, then import.

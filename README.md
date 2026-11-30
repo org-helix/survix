@@ -52,7 +52,7 @@ Like every Helix app, Survix is free, open source and offline first. It has no I
 1. On the phone, download [`survix-android.apk`](https://github.com/org-helix/survix/releases/latest/download/survix-android.apk) from the latest release.
 2. Open it and allow your browser or file manager to install unknown apps when Android asks.
 
-Release APKs are currently signed with a temporary key. When releases move to a permanent key, the app will have to be uninstalled once before installing the new version: export your surveys first (**⋮ → Export all** in the library).
+From 0.2.0, releases are signed with Survix's permanent key, so each update installs over the previous one. Version 0.1.0 used a temporary key: to move from it, export everything first (**⋮ → Export all** in the library), uninstall it, install the new version and import the file back. This happens once.
 
 Every run of the **CI** workflow also attaches a debug build, `survix-debug.apk`, to the run's artifacts. It installs next to the release app (its id ends in `.debug`).
 
@@ -84,7 +84,7 @@ Requires JDK 17 and the Android SDK (API 35).
 
 To fix the notes of a published release, edit its file in `docs/releases/` and run the **Release notes** workflow with its tag.
 
-To sign with a permanent key, set the repository secrets `SURVIX_KEYSTORE_BASE64`, `SURVIX_KEYSTORE_PASSWORD`, `SURVIX_KEY_ALIAS` and `SURVIX_KEY_PASSWORD` (see the top of `.github/workflows/release.yml`). Without them the APK is signed with a temporary key.
+Releases are signed with the permanent key from the repository secrets `SURVIX_KEYSTORE_BASE64`, `SURVIX_KEYSTORE_PASSWORD`, `SURVIX_KEY_ALIAS` and `SURVIX_KEY_PASSWORD`; the workflow refuses to publish without them, and checks the certificate against the `SURVIX_CERT_SHA256` variable. How to create and store the key: [docs/signing.md](docs/signing.md).
 
 ## Design
 

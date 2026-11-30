@@ -1,0 +1,1 @@
+Recueil des réponses sur le téléphone, consultation, export en CSV. Première version signée avec la clé définitive : tout exporter, désinstaller la 0.1.0, installer, puis importer.

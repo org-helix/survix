@@ -10,10 +10,13 @@ name: Release
 # The file name carries no version, so .../releases/latest/download/survix-android.apk
 # always points at the newest one.
 #
-# Signing: set the repository secrets SURVIX_KEYSTORE_BASE64, SURVIX_KEYSTORE_PASSWORD,
-# SURVIX_KEY_ALIAS and SURVIX_KEY_PASSWORD to sign with a release key. Without them the
-# APK is signed with a throwaway debug key: it installs, but later versions signed with
-# a real key will need the old one uninstalled first.
+# Signing (docs/signing.md): a published release is always signed with the permanent key,
+# from the repository secrets SURVIX_KEYSTORE_BASE64, SURVIX_KEYSTORE_PASSWORD,
+# SURVIX_KEY_ALIAS and SURVIX_KEY_PASSWORD. Without them the workflow fails instead of
+# publishing an APK that no later version could update. A build-only run (by hand, no
+# version) still works without them, signed with the debug key.
+# When the repository variable SURVIX_CERT_SHA256 is set, the APK's certificate must match
+# it: a release signed with any other key is never published.
 on:
   push:
     tags: ["v*"]
@@ -40,10 +43,19 @@ jobs:
       - name: Release key
         env:
           KEYSTORE_BASE64: ${{ secrets.SURVIX_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SURVIX_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.SURVIX_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.SURVIX_KEY_PASSWORD }}
+          PUBLISHING: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.version != '' }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
             echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "SURVIX_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          elif [ "$PUBLISHING" = true ]; then
+            echo "::error::A release must be signed with the permanent key. Set the four SURVIX_* secrets (see docs/signing.md)."
+            exit 1
+          else
+            echo "::notice::No release key: this build-only APK is signed with the debug key and must not be published."
           fi
       - name: Test and build
         env:
@@ -54,6 +66,19 @@ jobs:
           ./gradlew --stacktrace :core:test :app:assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/survix-android.apk
+      - name: Check the signing certificate
+        if: env.SURVIX_KEYSTORE_FILE != ''
+        env:
+          EXPECTED: ${{ vars.SURVIX_CERT_SHA256 }}
+        run: |
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs dist/survix-android.apk | tee certs.txt
+          actual=$(grep -m1 'certificate SHA-256 digest' certs.txt | awk '{print $NF}')
+          echo "::notice::Signed with the certificate $actual"
+          if [ -n "$EXPECTED" ] && [ "$actual" != "$(echo "$EXPECTED" | tr -d ': ' | tr 'A-F' 'a-f')" ]; then
+            echo "::error::The APK is signed with $actual, not with the release certificate $EXPECTED."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: survix-android.apk
