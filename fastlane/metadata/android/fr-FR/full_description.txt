@@ -1,6 +1,6 @@
 Survix permet d’écrire des sondages sur un téléphone Android, bloc par bloc, de les garder sur le téléphone et de les exporter pour les utiliser ailleurs.
 
-Survix est un projet Helix. Helix crée des logiciels libres pour les communautés que la tech grand public laisse de côté : les écoles, les centres de santé et les personnes qu’ils accompagnent. Comme toutes les applications Helix, Survix est gratuit, open source et pensé pour fonctionner hors ligne.
+Survix est un projet Helix. Helix fait des logiciels libres et open source pour tous les usages, développeurs d’abord : des applis natives et légères, sans compte ni pistage. Comme toutes les applications Helix, Survix est gratuit, open source et pensé pour fonctionner hors ligne.
 
 <b>Ce que vous pouvez faire</b>
 <ul>

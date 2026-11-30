@@ -2,7 +2,7 @@
 
 **Write surveys on an Android phone, keep them there, export them when you need them.**
 
-Survix is a survey editor for Android from [Helix](https://org-helix.github.io/helix-website/), which builds public-good software for the communities that mainstream tech leaves behind: schools, clinics and the people they serve. A teacher preparing a feedback form, a clinic drafting an intake questionnaire or a community group planning a consultation can build it block by block, on a modest phone, with no connection and no account.
+Survix is a survey editor for Android from [Helix](https://openhelix.dev/), which makes free, open source software for every use: native, light, offline, with no account and no tracking. A teacher preparing a feedback form, a clinic drafting an intake questionnaire or a community group planning a consultation can build it block by block, on a modest phone, with no connection and no account.
 
 Like every Helix app, Survix is free, open source and offline first. It has no Internet permission, no ads and no tracking: surveys stay on the phone until you export or share them.
 
@@ -102,4 +102,4 @@ Questions, ideas and bug reports are welcome in the [issues](https://github.com/
 
 Survix is free software, released under the [GNU General Public License, version 3](LICENSE). You may use, study, share and change it; versions you distribute must stay under the same license. The bundled fonts keep their own license (SIL Open Font License).
 
-> No tracking, no ads, no lock-in. Built for and with the communities that use it.
+> No tracking, no ads, no lock-in. Built in the open with the people who use it.

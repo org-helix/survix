@@ -220,8 +220,8 @@
     <string name="settings_data_text">Vos sondages sont enregistrés uniquement sur ce téléphone. Survix n’a pas accès à Internet : rien ne sort sans que vous l’exportiez ou le partagiez.</string>
     <string name="settings_data_count">%1$s enregistrés.</string>
     <string name="settings_about">À propos</string>
-    <string name="settings_about_text">Un logiciel d’intérêt général : gratuit, open source, hors ligne d’abord, sans publicité ni pistage.</string>
-    <string name="settings_helix_text">Helix crée des logiciels libres pour les communautés que la tech grand public laisse de côté : les écoles, les centres de santé et les personnes qu’ils accompagnent.</string>
+    <string name="settings_about_text">Un logiciel libre et open source qui marche hors ligne, sans compte, sans publicité ni pistage.</string>
+    <string name="settings_helix_text">Helix fait des logiciels libres et open source pour tous les usages, développeurs d’abord : des applis natives et légères, qui marchent hors ligne, sans compte ni pistage.</string>
     <string name="settings_helix_link">Helix sur GitHub</string>
     <string name="settings_license">Logiciel libre sous licence GNU GPL version 3.</string>
     <string name="settings_fonts">Polices Bricolage Grotesque et Geist, sous licence SIL Open Font License.</string>
