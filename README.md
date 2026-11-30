@@ -54,6 +54,8 @@ Like every Helix app, Survix is free, open source and offline first. It has no I
 
 From 0.2.0, releases are signed with Survix's permanent key, so each update installs over the previous one. Version 0.1.0 used a temporary key: to move from it, export everything first (**⋮ → Export all** in the library), uninstall it, install the new version and import the file back. This happens once.
 
+F-Droid: the store listing and a build recipe are ready ([docs/fdroid](docs/fdroid/README.md)). F-Droid signs apps with its own key, so a copy from F-Droid and a copy from GitHub cannot update each other: pick one source and stay with it.
+
 Every run of the **CI** workflow also attaches a debug build, `survix-debug.apk`, to the run's artifacts. It installs next to the release app (its id ends in `.debug`).
 
 ## Development
