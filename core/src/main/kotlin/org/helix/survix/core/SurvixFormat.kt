@@ -20,7 +20,12 @@ data class SurvixDocument(
     val format: String = SurvixFormat.FORMAT,
     val version: Int = SurvixFormat.VERSION,
     val surveys: List<Survey> = emptyList(),
+    /** Since version 2: the responses collected for these surveys, if exported with them. */
+    val responses: List<ResponseSet> = emptyList(),
 )
+
+/** What a file holds: surveys, and the responses to them (empty in version 1 files). */
+data class Decoded(val surveys: List<Survey>, val responses: List<ResponseSet> = emptyList())
 
 /** Why a file could not be read. */
 enum class FormatError {
@@ -45,7 +50,9 @@ class SurvixFormatException(val error: FormatError, cause: Throwable? = null) :
 
 object SurvixFormat {
     const val FORMAT = "survix"
-    const val VERSION = 1
+
+    /** 2 added `responses`. Version 1 files are still read as they are. */
+    const val VERSION = 2
 
     /** File name ending. `.json` keeps the files readable by any other tool. */
     const val EXTENSION = ".survix.json"
@@ -60,10 +67,17 @@ object SurvixFormat {
         classDiscriminator = "type"
     }
 
-    fun encode(surveys: List<Survey>): String =
-        json.encodeToString(SurvixDocument.serializer(), SurvixDocument(surveys = surveys))
+    /** Writes [surveys], and the [responses] to them (sets for other surveys are left out). */
+    fun encode(surveys: List<Survey>, responses: List<ResponseSet> = emptyList()): String {
+        val ids = surveys.map { it.id }.toSet()
+        val sets = responses.filter { it.surveyId in ids && it.responses.isNotEmpty() }
+        return json.encodeToString(SurvixDocument.serializer(), SurvixDocument(surveys = surveys, responses = sets))
+    }
 
     fun encode(survey: Survey): String = encode(listOf(survey))
+
+    /** Reads the surveys of a file, ignoring any responses. See [decodeDocument]. */
+    fun decode(text: String): List<Survey> = decodeDocument(text).surveys
 
     /**
      * Reads a file. Also accepts a bare survey object without the envelope, so a survey
@@ -71,7 +85,7 @@ object SurvixFormat {
      *
      * @throws SurvixFormatException when the text is not a readable Survix file.
      */
-    fun decode(text: String): List<Survey> {
+    fun decodeDocument(text: String): Decoded {
         val root = try {
             json.parseToJsonElement(text)
         } catch (e: SerializationException) {
@@ -80,15 +94,15 @@ object SurvixFormat {
         if (root !is JsonObject) throw SurvixFormatException(FormatError.NOT_SURVIX)
 
         val format = root["format"]?.jsonPrimitiveOrNull()?.contentOrNull
-        val surveys = try {
+        val document = try {
             when {
                 format == FORMAT -> {
                     val version = root["version"]?.jsonPrimitiveOrNull()?.intOrNull
                         ?: throw SurvixFormatException(FormatError.INVALID)
                     if (version > VERSION) throw SurvixFormatException(FormatError.NEWER_VERSION)
-                    json.decodeFromJsonElement<SurvixDocument>(root).surveys
+                    json.decodeFromJsonElement<SurvixDocument>(root)
                 }
-                format == null && "blocks" in root -> listOf(json.decodeFromJsonElement<Survey>(root))
+                format == null && "blocks" in root -> SurvixDocument(surveys = listOf(json.decodeFromJsonElement<Survey>(root)))
                 else -> throw SurvixFormatException(FormatError.NOT_SURVIX)
             }
         } catch (e: SurvixFormatException) {
@@ -98,8 +112,16 @@ object SurvixFormat {
         } catch (e: IllegalArgumentException) {
             throw SurvixFormatException(FormatError.INVALID, e)
         }
-        if (surveys.isEmpty()) throw SurvixFormatException(FormatError.EMPTY)
-        return surveys.map { it.sanitized() }
+        if (document.surveys.isEmpty()) throw SurvixFormatException(FormatError.EMPTY)
+        // Responses keep the ids of the surveys they answer: match them before sanitizing,
+        // which may give a survey a new id.
+        val pairs = document.surveys.map { it to it.sanitized() }
+        val newIds = pairs.associate { (raw, clean) -> raw.id to clean.id }
+        val responses = document.responses
+            .mapNotNull { set -> newIds[set.surveyId]?.let { set.copy(surveyId = it).sanitized() } }
+            .filter { it.responses.isNotEmpty() }
+            .distinctBy { it.surveyId }
+        return Decoded(pairs.map { it.second }, responses)
     }
 
     private fun kotlinx.serialization.json.JsonElement.jsonPrimitiveOrNull() =

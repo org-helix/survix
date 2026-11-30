@@ -22,6 +22,6 @@ class SurvixApp : Application() {
         super.onCreate()
         settings = Settings(this)
         settings.applyTheme()
-        repository = SurveyRepository(File(filesDir, "surveys"), appScope)
+        repository = SurveyRepository(File(filesDir, "surveys"), File(filesDir, "responses"), appScope)
     }
 }

@@ -21,7 +21,7 @@ class SurvixFormatTest {
     fun `file has a readable envelope and type names`() {
         val text = SurvixFormat.encode(example)
         assertTrue("\"format\": \"survix\"" in text, text)
-        assertTrue("\"version\": 1" in text, text)
+        assertTrue("\"version\": 2" in text, text)
         for (type in listOf("section", "text", "choice", "yes_no", "rating", "number", "date")) {
             assertTrue("\"type\": \"$type\"" in text, "missing $type")
         }
@@ -55,7 +55,7 @@ class SurvixFormatTest {
         assertEquals(FormatError.NOT_JSON, err("not json {"))
         assertEquals(FormatError.NOT_SURVIX, err("[1, 2]"))
         assertEquals(FormatError.NOT_SURVIX, err("""{"format":"netlix","version":1}"""))
-        assertEquals(FormatError.NEWER_VERSION, err("""{"format":"survix","version":2,"surveys":[]}"""))
+        assertEquals(FormatError.NEWER_VERSION, err("""{"format":"survix","version":3,"surveys":[]}"""))
         assertEquals(FormatError.INVALID, err("""{"format":"survix","version":1,"surveys":[{"blocks":[{"type":"hologram"}]}]}"""))
         assertEquals(FormatError.INVALID, err("""{"format":"survix","surveys":[]}"""))
         assertEquals(FormatError.EMPTY, err("""{"format":"survix","version":1,"surveys":[]}"""))

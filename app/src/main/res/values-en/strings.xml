@@ -230,4 +230,50 @@
     <string name="md_between">Between %1$s and %2$s</string>
     <string name="md_at_least">At least %1$s</string>
     <string name="md_at_most">At most %1$s</string>
+
+    <!-- Response collection -->
+    <string name="action_collect">Collect responses</string>
+    <string name="action_responses">Responses</string>
+    <string name="collect_send">Send</string>
+    <string name="collect_exit">Leave collection</string>
+    <string name="collect_exit_title">Leave collection?</string>
+    <string name="collect_exit_text">Responses already sent are kept. What is being typed now will be lost.</string>
+    <string name="collect_exit_confirm">Leave</string>
+    <string name="collect_exit_stay">Keep going</string>
+    <string name="collect_thanks_title">Thank you!</string>
+    <string name="collect_thanks_text">Your answers are saved on this phone.</string>
+    <string name="collect_next">Next person</string>
+    <plurals name="collect_count">
+        <item quantity="one">%d response collected</item>
+        <item quantity="other">%d responses collected</item>
+    </plurals>
+    <string name="responses_title">Responses</string>
+    <string name="responses_empty">No responses yet. Start collecting and hand the phone to the people who answer.</string>
+    <string name="responses_edited_since">The survey has changed since the last response. Each response keeps the questions as they were when it was given.</string>
+    <string name="responses_export_csv">Export as a spreadsheet (.csv)</string>
+    <string name="responses_export_json">Export with responses (.survix.json)</string>
+    <string name="responses_delete_all">Delete all responses</string>
+    <plurals name="response_count">
+        <item quantity="one">%d response</item>
+        <item quantity="other">%d responses</item>
+    </plurals>
+    <plurals name="msg_responses_deleted">
+        <item quantity="one">%d response deleted</item>
+        <item quantity="other">%d responses deleted</item>
+    </plurals>
+    <string name="response_number">Response %1$d</string>
+    <string name="response_answered">%1$d of %2$d questions</string>
+    <string name="response_show">Show answers</string>
+    <string name="response_hide">Hide answers</string>
+    <string name="response_no_answer">No answer</string>
+    <string name="response_delete">Delete response %1$d</string>
+    <string name="response_rating">%1$d out of %2$d</string>
+    <string name="response_other">Other: %1$s</string>
+    <string name="msg_response_deleted">Response %1$d deleted</string>
+    <plurals name="editor_responses_note">
+        <item quantity="one">This survey already has %d response. Your changes apply to the next ones; the one already given keeps its questions.</item>
+        <item quantity="other">This survey already has %d responses. Your changes apply to the next ones; those already given keep their questions.</item>
+    </plurals>
+    <string name="csv_submitted_at">Submitted</string>
+    <string name="csv_untitled_question">Question %1$d</string>
 </resources>

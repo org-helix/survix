@@ -22,7 +22,9 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -86,6 +88,8 @@ import org.helix.survix.ui.updatedOn
 fun LibraryScreen(
     onOpen: (String) -> Unit,
     onPreview: (String) -> Unit,
+    onCollect: (String) -> Unit,
+    onResponses: (String) -> Unit,
     onSettings: () -> Unit,
     snackbar: SnackbarHostState,
 ) {
@@ -94,6 +98,7 @@ fun LibraryScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val surveys by repo.surveys.collectAsStateWithLifecycle()
+    val responses by repo.responses.collectAsStateWithLifecycle()
     val unreadable by repo.unreadableFiles.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     var menuOpen by remember { mutableStateOf(false) }
@@ -103,13 +108,14 @@ fun LibraryScreen(
 
     val exporter = rememberExporter(
         surveysById = { ids -> ids.mapNotNull(repo::get) },
-        onImported = { incoming ->
+        onImported = { incoming, responses ->
             scope.launch {
-                val n = repo.import(incoming)
+                val n = repo.import(incoming, responses)
                 message(context.resources.getQuantityString(R.plurals.msg_imported, n, n))
             }
         },
         onMessage = { message(it) },
+        responsesById = { ids -> ids.mapNotNull { repo.responses.value[it] } },
     )
 
     fun newSurvey() {
@@ -206,6 +212,9 @@ fun LibraryScreen(
                 padding = padding,
                 onOpen = onOpen,
                 onPreview = onPreview,
+                onCollect = onCollect,
+                onResponses = onResponses,
+                responseCounts = responses.mapValues { it.value.count },
                 onDuplicate = { s ->
                     repo.duplicate(s.id) { t -> context.getString(R.string.copy_suffix, t.ifBlank { context.getString(R.string.untitled) }) }
                     message(context.getString(R.string.msg_duplicated))
@@ -225,6 +234,9 @@ private fun SurveyList(
     padding: PaddingValues,
     onOpen: (String) -> Unit,
     onPreview: (String) -> Unit,
+    onCollect: (String) -> Unit,
+    onResponses: (String) -> Unit,
+    responseCounts: Map<String, Int>,
     onDuplicate: (Survey) -> Unit,
     onDelete: (Survey) -> Unit,
     exporter: Exporter,
@@ -277,6 +289,9 @@ private fun SurveyList(
                 survey = survey,
                 onOpen = { onOpen(survey.id) },
                 onPreview = { onPreview(survey.id) },
+                onCollect = { onCollect(survey.id) },
+                onResponses = { onResponses(survey.id) },
+                responseCount = responseCounts[survey.id] ?: 0,
                 onDuplicate = { onDuplicate(survey) },
                 onExportJson = { exporter.exportJson(listOf(survey)) },
                 onExportMarkdown = { exporter.exportMarkdown(survey) },
@@ -306,6 +321,9 @@ private fun SurveyCard(
     survey: Survey,
     onOpen: () -> Unit,
     onPreview: () -> Unit,
+    onCollect: () -> Unit,
+    onResponses: () -> Unit,
+    responseCount: Int,
     onDuplicate: () -> Unit,
     onExportJson: () -> Unit,
     onExportMarkdown: () -> Unit,
@@ -338,7 +356,15 @@ private fun SurveyCard(
                     )
                 }
                 Spacer(Modifier.height(10.dp))
-                Eyebrow(context.surveyStats(survey), context.updatedOn(survey.updatedAt))
+                if (responseCount > 0) {
+                    Eyebrow(
+                        context.surveyStats(survey),
+                        context.resources.getQuantityString(R.plurals.response_count, responseCount, responseCount),
+                        context.updatedOn(survey.updatedAt),
+                    )
+                } else {
+                    Eyebrow(context.surveyStats(survey), context.updatedOn(survey.updatedAt))
+                }
             }
             Column {
                 IconButton(onClick = { menu = true }) {
@@ -351,6 +377,8 @@ private fun SurveyCard(
                     }
                     MenuItem(R.string.action_open, Icons.Rounded.Edit, onClick = pick(onOpen))
                     MenuItem(R.string.action_preview, Icons.Rounded.Visibility, onClick = pick(onPreview))
+                    MenuItem(R.string.action_collect, Icons.Rounded.PlayArrow, onClick = pick(onCollect))
+                    MenuItem(R.string.action_responses, Icons.Rounded.Inbox, onClick = pick(onResponses))
                     MenuItem(R.string.action_duplicate, Icons.Rounded.ContentCopy, onClick = pick(onDuplicate))
                     HorizontalDivider(color = c.hairline)
                     MenuItem(R.string.action_export_json, Icons.Rounded.SaveAlt, onClick = pick(onExportJson))

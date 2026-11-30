@@ -8,6 +8,7 @@ import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.helix.survix.core.FormatError
+import org.helix.survix.core.ResponseSet
 import org.helix.survix.core.Survey
 import org.helix.survix.core.SurvixFormat
 import org.helix.survix.core.SurvixFormatException
@@ -24,7 +25,7 @@ sealed interface ImportProblem {
 }
 
 sealed interface ImportResult {
-    data class Ok(val surveys: List<Survey>) : ImportResult
+    data class Ok(val surveys: List<Survey>, val responses: List<ResponseSet> = emptyList()) : ImportResult
     data class Failed(val problem: ImportProblem) : ImportResult
 }
 
@@ -46,7 +47,8 @@ object SurveyFiles {
             return@withContext ImportResult.Failed(ImportProblem.Unreadable)
         }
         try {
-            ImportResult.Ok(SurvixFormat.decode(text.removePrefix("\uFEFF")))
+            val decoded = SurvixFormat.decodeDocument(text.removePrefix("\uFEFF"))
+            ImportResult.Ok(decoded.surveys, decoded.responses)
         } catch (e: SurvixFormatException) {
             ImportResult.Failed(ImportProblem.Format(e.error))
         }

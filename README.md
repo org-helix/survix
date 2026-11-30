@@ -31,8 +31,10 @@ Like every Helix app, Survix is free, open source and offline first. It has no I
   Every question has a label, a help text and a "required" switch. The editor flags empty labels, missing or duplicated options and reversed bounds.
 - **Saved as you type**: edits are kept in memory at once and written to the phone a moment later, and again when the app goes to the background. Files are written atomically, so a crash never leaves a half-written survey.
 - **Preview**: fill in the survey as a respondent would and check required answers and number bounds. Nothing typed there is saved.
+- **Collect responses**: the survey full screen, to hand the phone from one person to the next. **Send** checks the answers, saves them and shows a thank-you page, then an empty form. Leaving asks for confirmation, so a respondent never lands in the editor.
+- **Responses**: how many, and each one in detail; delete one or all (with undo). Export them as a spreadsheet (`.csv`, one row per response) or with the survey (`.survix.json`). A survey edited after responses keeps them: each response remembers the questions it was given, and the editor says so.
 - **Export and import**:
-  - `.survix.json`: readable, versioned JSON ([format](docs/format.md)), one survey or all of them in one file. Import it on any phone with **Import a file**, by opening it from a file manager, or by sharing it to Survix. Importing never overwrites an existing survey.
+  - `.survix.json`: readable, versioned JSON ([format](docs/format.md)), one survey or all of them in one file. **Export all** also writes the responses, so it is a full backup; a single survey exported or shared from the library carries no response. Import it on any phone with **Import a file**, by opening it from a file manager, or by sharing it to Survix. Importing never overwrites an existing survey.
   - `.md`: the survey as Markdown, ready to print or paste into a document.
   - **Share** sends the `.survix.json` file through any app (messaging, email, Bluetooth…).
 - **First launch**: choose the language and the look, applied live, and optionally start with an example survey.
@@ -43,7 +45,7 @@ Like every Helix app, Survix is free, open source and offline first. It has no I
 
 - No `INTERNET` permission: the app cannot send anything anywhere.
 - No account, no ads, no analytics, no tracking.
-- Surveys are stored only in the app's private storage. They leave the phone only when you export or share them, and are included in the phone's own backup and device-to-device transfer.
+- Surveys and the responses collected with them are stored only in the app's private storage. They leave the phone only when you export or share them, and are included in the phone's own backup and device-to-device transfer.
 
 ## Install
 

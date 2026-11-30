@@ -17,6 +17,7 @@ import org.helix.survix.R
 import org.helix.survix.core.Block
 import org.helix.survix.core.BlockKind
 import org.helix.survix.core.ChoiceQuestion
+import org.helix.survix.core.CsvLabels
 import org.helix.survix.core.FormatError
 import org.helix.survix.core.Issue
 import org.helix.survix.core.MarkdownLabels
@@ -115,4 +116,13 @@ fun Context.markdownLabels() = MarkdownLabels(
     between = { a, b -> getString(R.string.md_between, a, b) },
     atLeast = { getString(R.string.md_at_least, it) },
     atMost = { getString(R.string.md_at_most, it) },
+)
+
+/** Words of the CSV export, in the interface language. */
+fun Context.csvLabels() = CsvLabels(
+    submittedAt = getString(R.string.csv_submitted_at),
+    yes = getString(R.string.yes),
+    no = getString(R.string.no),
+    other = getString(R.string.preview_other),
+    untitledQuestion = { getString(R.string.csv_untitled_question, it) },
 )

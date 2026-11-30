@@ -59,7 +59,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val text = when (val result = SurveyFiles.read(this@MainActivity, uri)) {
                 is ImportResult.Ok -> {
-                    val n = app.repository.import(result.surveys)
+                    val n = app.repository.import(result.surveys, result.responses)
                     resources.getQuantityString(R.plurals.msg_imported, n, n)
                 }
                 is ImportResult.Failed -> getString(result.problem.message)

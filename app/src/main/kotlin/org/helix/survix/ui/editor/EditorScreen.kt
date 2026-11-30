@@ -29,12 +29,15 @@ import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.ExpandLess
 import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SaveAlt
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Visibility
+import androidx.compose.material3.Surface
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
@@ -59,9 +62,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -89,6 +94,7 @@ import org.helix.survix.ui.library.MenuItem
 import org.helix.survix.ui.message
 import org.helix.survix.ui.rememberExporter
 import org.helix.survix.ui.theme.Helix
+import org.helix.survix.ui.theme.Radii
 import org.helix.survix.ui.title
 
 @Composable
@@ -96,12 +102,15 @@ fun EditorScreen(
     surveyId: String,
     onBack: () -> Unit,
     onPreview: () -> Unit,
+    onCollect: () -> Unit,
+    onResponses: () -> Unit,
     onDeleted: (Survey) -> Unit,
     snackbar: SnackbarHostState,
 ) {
     val app = LocalSurvixApp.current
     val vm: EditorViewModel = viewModel(factory = EditorViewModel.factory(app.repository, surveyId))
     val survey = vm.survey
+    val responseSets by app.repository.responses.collectAsStateWithLifecycle()
     val c = Helix.colors
 
     if (survey == null) {
@@ -121,7 +130,7 @@ fun EditorScreen(
 
     val exporter = rememberExporter(
         surveysById = { ids -> ids.mapNotNull(app.repository::get) },
-        onImported = {},
+        onImported = { _, _ -> },
         onMessage = { message(it) },
     )
 
@@ -174,6 +183,9 @@ fun EditorScreen(
                             menuOpen = false
                             action()
                         }
+                        MenuItem(R.string.action_collect, Icons.Rounded.PlayArrow, onClick = pick(onCollect))
+                        MenuItem(R.string.action_responses, Icons.Rounded.Inbox, onClick = pick(onResponses))
+                        HorizontalDivider(color = c.hairline)
                         MenuItem(R.string.action_export_json, Icons.Rounded.SaveAlt, onClick = pick { exporter.exportJson(listOf(survey)) })
                         MenuItem(R.string.action_export_markdown, Icons.Rounded.Description, onClick = pick { exporter.exportMarkdown(survey) })
                         MenuItem(R.string.action_share, Icons.Rounded.Share, onClick = pick { exporter.share(survey) })
@@ -218,6 +230,12 @@ fun EditorScreen(
         ) {
             item(key = "header") {
                 SurveyHeader(survey, onTitle = vm::setTitle, onDescription = vm::setDescription)
+                // Editing a survey that already has responses: say what happens to them.
+                val collected = responseSets[survey.id]?.count ?: 0
+                if (collected > 0) {
+                    Spacer(Modifier.height(12.dp))
+                    ResponsesNote(collected, onResponses)
+                }
             }
             if (survey.blocks.isEmpty()) {
                 item(key = "empty") { EmptyEditor(onAdd = { sheetOpen = true }) }
@@ -438,6 +456,23 @@ private fun NotFound(onBack: () -> Unit) {
             Text(stringResource(R.string.survey_not_found), style = MaterialTheme.typography.headlineSmall, color = c.text)
             Spacer(Modifier.height(16.dp))
             PrimaryButton(stringResource(R.string.back), onBack)
+        }
+    }
+}
+
+/** Shown above the blocks once responses exist: edits apply to new responses only. */
+@Composable
+private fun ResponsesNote(count: Int, onResponses: () -> Unit) {
+    val c = Helix.colors
+    Surface(onClick = onResponses, color = c.fill, contentColor = c.text, shape = Radii.lg) {
+        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.Top) {
+            Icon(Icons.Rounded.Inbox, contentDescription = null, tint = c.muted, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(
+                pluralStringResource(R.plurals.editor_responses_note, count, count),
+                style = MaterialTheme.typography.bodySmall,
+                color = c.body,
+            )
         }
     }
 }

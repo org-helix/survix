@@ -17,9 +17,11 @@ import androidx.navigation.navArgument
 import kotlinx.coroutines.launch
 import org.helix.survix.R
 import org.helix.survix.core.Examples
+import org.helix.survix.ui.collect.CollectScreen
 import org.helix.survix.ui.editor.EditorScreen
 import org.helix.survix.ui.library.LibraryScreen
 import org.helix.survix.ui.preview.PreviewScreen
+import org.helix.survix.ui.responses.ResponsesScreen
 import org.helix.survix.ui.settings.SettingsScreen
 import org.helix.survix.ui.welcome.WelcomeScreen
 
@@ -29,8 +31,12 @@ private object Routes {
     const val SETTINGS = "settings"
     const val EDITOR = "editor/{id}"
     const val PREVIEW = "preview/{id}"
+    const val COLLECT = "collect/{id}"
+    const val RESPONSES = "responses/{id}"
     fun editor(id: String) = "editor/$id"
     fun preview(id: String) = "preview/$id"
+    fun collect(id: String) = "collect/$id"
+    fun responses(id: String) = "responses/$id"
 }
 
 @Composable
@@ -63,6 +69,8 @@ fun SurvixNavHost(
             LibraryScreen(
                 onOpen = { navController.navigate(Routes.editor(it)) },
                 onPreview = { navController.navigate(Routes.preview(it)) },
+                onCollect = { navController.navigate(Routes.collect(it)) },
+                onResponses = { navController.navigate(Routes.responses(it)) },
                 onSettings = { navController.navigate(Routes.SETTINGS) },
                 snackbar = snackbar,
             )
@@ -73,6 +81,8 @@ fun SurvixNavHost(
                 surveyId = id,
                 onBack = { navController.popBackStack() },
                 onPreview = { navController.navigate(Routes.preview(id)) },
+                onCollect = { navController.navigate(Routes.collect(id)) },
+                onResponses = { navController.navigate(Routes.responses(id)) },
                 onDeleted = { removed ->
                     navController.popBackStack()
                     scope.launch {
@@ -92,6 +102,22 @@ fun SurvixNavHost(
             PreviewScreen(
                 surveyId = entry.arguments?.getString("id").orEmpty(),
                 onBack = { navController.popBackStack() },
+                snackbar = snackbar,
+            )
+        }
+        composable(Routes.COLLECT, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
+            CollectScreen(
+                surveyId = entry.arguments?.getString("id").orEmpty(),
+                onExit = { navController.popBackStack() },
+                snackbar = snackbar,
+            )
+        }
+        composable(Routes.RESPONSES, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
+            val id = entry.arguments?.getString("id").orEmpty()
+            ResponsesScreen(
+                surveyId = id,
+                onBack = { navController.popBackStack() },
+                onCollect = { navController.navigate(Routes.collect(id)) },
                 snackbar = snackbar,
             )
         }

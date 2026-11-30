@@ -242,4 +242,54 @@
     <string name="md_between">Entre %1$s et %2$s</string>
     <string name="md_at_least">Au moins %1$s</string>
     <string name="md_at_most">Au plus %1$s</string>
+
+    <!-- Response collection -->
+    <string name="action_collect">Recueillir des réponses</string>
+    <string name="action_responses">Réponses</string>
+    <string name="collect_send">Envoyer</string>
+    <string name="collect_exit">Quitter le recueil</string>
+    <string name="collect_exit_title">Quitter le recueil ?</string>
+    <string name="collect_exit_text">Les réponses déjà envoyées sont gardées. Ce qui est en cours de saisie sera perdu.</string>
+    <string name="collect_exit_confirm">Quitter</string>
+    <string name="collect_exit_stay">Continuer</string>
+    <string name="collect_thanks_title">Merci !</string>
+    <string name="collect_thanks_text">Vos réponses sont enregistrées sur ce téléphone.</string>
+    <string name="collect_next">Personne suivante</string>
+    <plurals name="collect_count">
+        <item quantity="one">%d réponse recueillie</item>
+        <item quantity="many">%d réponses recueillies</item>
+        <item quantity="other">%d réponses recueillies</item>
+    </plurals>
+    <string name="responses_title">Réponses</string>
+    <string name="responses_empty">Aucune réponse pour l’instant. Lancez le recueil et passez le téléphone aux personnes qui répondent.</string>
+    <string name="responses_edited_since">Le questionnaire a changé depuis la dernière réponse. Chaque réponse garde les questions telles qu’elles étaient quand elle a été donnée.</string>
+    <string name="responses_export_csv">Exporter en tableur (.csv)</string>
+    <string name="responses_export_json">Exporter avec les réponses (.survix.json)</string>
+    <string name="responses_delete_all">Supprimer toutes les réponses</string>
+    <plurals name="response_count">
+        <item quantity="one">%d réponse</item>
+        <item quantity="many">%d réponses</item>
+        <item quantity="other">%d réponses</item>
+    </plurals>
+    <plurals name="msg_responses_deleted">
+        <item quantity="one">%d réponse supprimée</item>
+        <item quantity="many">%d réponses supprimées</item>
+        <item quantity="other">%d réponses supprimées</item>
+    </plurals>
+    <string name="response_number">Réponse n° %1$d</string>
+    <string name="response_answered">%1$d sur %2$d questions</string>
+    <string name="response_show">Afficher les réponses</string>
+    <string name="response_hide">Masquer les réponses</string>
+    <string name="response_no_answer">Pas de réponse</string>
+    <string name="response_delete">Supprimer la réponse n° %1$d</string>
+    <string name="response_rating">%1$d sur %2$d</string>
+    <string name="response_other">Autre : %1$s</string>
+    <string name="msg_response_deleted">Réponse n° %1$d supprimée</string>
+    <plurals name="editor_responses_note">
+        <item quantity="one">Ce questionnaire a déjà %d réponse. Vos modifications valent pour les prochaines ; celle déjà donnée garde ses questions.</item>
+        <item quantity="many">Ce questionnaire a déjà %d réponses. Vos modifications valent pour les prochaines ; celles déjà données gardent leurs questions.</item>
+        <item quantity="other">Ce questionnaire a déjà %d réponses. Vos modifications valent pour les prochaines ; celles déjà données gardent leurs questions.</item>
+    </plurals>
+    <string name="csv_submitted_at">Envoyée le</string>
+    <string name="csv_untitled_question">Question %1$d</string>
 </resources>

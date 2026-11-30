@@ -8,11 +8,12 @@ Survix is a Helix project. Helix makes free, open source software for every use,
 <li>Give every question a label and a help text, and make it required; the editor points out empty labels, missing or duplicated options and reversed bounds.</li>
 <li>Never lose an edit: everything is saved as you type, and each file is written in one go, never half-written.</li>
 <li>Preview the survey as a respondent would, with required answers and number bounds checked. Nothing typed there is saved.</li>
+<li>Collect responses on the phone, from one person to the next, then read them one by one and export them as a spreadsheet (.csv). Editing a survey never changes what responses already given mean.</li>
 <li>Export one survey or all of them as .survix.json (readable, documented JSON) or as Markdown ready to print, share it through any app, and import it on another phone without ever overwriting an existing survey.</li>
 <li>Use the app in French or English, with a light or dark theme.</li>
 </ul>
 
 <b>Your data stays with you</b>
-Survix has no Internet permission: no account, no ads, no tracking. Surveys only leave the phone when you export or share them, and they are included in the phone's own backup.
+Survix has no Internet permission: no account, no ads, no tracking. Surveys and their responses only leave the phone when you export or share them, and they are included in the phone's own backup.
 
 Android 7.0 or newer.

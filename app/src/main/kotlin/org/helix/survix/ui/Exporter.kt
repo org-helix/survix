@@ -16,6 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.helix.survix.R
 import org.helix.survix.core.MarkdownExport
+import org.helix.survix.core.ResponseCsv
+import org.helix.survix.core.ResponseSet
 import org.helix.survix.core.Survey
 import org.helix.survix.core.SurvixFormat
 import org.helix.survix.core.fileNameFor
@@ -29,17 +31,25 @@ import org.helix.survix.data.SurveyFiles
 class Exporter internal constructor(
     private val context: Context,
     private val scope: CoroutineScope,
-    private val startJson: (fileName: String, ids: List<String>) -> Unit,
+    private val startJson: (fileName: String, ids: List<String>, withResponses: Boolean) -> Unit,
     private val startMarkdown: (fileName: String, id: String) -> Unit,
+    private val startCsv: (fileName: String, id: String) -> Unit,
     private val startImport: () -> Unit,
     private val onMessage: (String) -> Unit,
 ) {
-    /** Saves one survey, or several in one file, as `.survix.json`. */
-    fun exportJson(surveys: List<Survey>) {
+    /**
+     * Saves one survey, or several in one file, as `.survix.json`. With [withResponses], the
+     * responses collected for them go in the same file (a backup); without, only the survey
+     * (something to pass on). "Export all" is a backup, so it keeps the responses.
+     */
+    fun exportJson(surveys: List<Survey>, withResponses: Boolean = surveys.size > 1) {
         if (surveys.isEmpty()) return
         val name = if (surveys.size == 1) fileNameFor(surveys.single().title) else "survix-${android.text.format.DateFormat.format("yyyy-MM-dd", java.util.Date())}${SurvixFormat.EXTENSION}"
-        startJson(name, surveys.map { it.id })
+        startJson(name, surveys.map { it.id }, withResponses)
     }
+
+    /** Saves the responses to [survey] as a spreadsheet (one row per response). */
+    fun exportCsv(survey: Survey) = startCsv(fileNameFor(survey.title, extension = ResponseCsv.EXTENSION), survey.id)
 
     fun exportMarkdown(survey: Survey) = startMarkdown(fileNameFor(survey.title, extension = ".md"), survey.id)
 
@@ -58,26 +68,37 @@ class Exporter internal constructor(
 /**
  * @param surveysById looks surveys up when the file picker returns (the list may have
  *   changed while it was open).
- * @param onImported receives the surveys read from a picked file.
+ * @param responsesById looks up the responses to export with the surveys.
+ * @param onImported receives the surveys read from a picked file, and their responses.
  */
 @Composable
 fun rememberExporter(
     surveysById: (List<String>) -> List<Survey>,
-    onImported: (List<Survey>) -> Unit,
+    onImported: (List<Survey>, List<ResponseSet>) -> Unit,
     onMessage: (String) -> Unit,
+    responsesById: (List<String>) -> List<ResponseSet> = { emptyList() },
 ): Exporter {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val currentOnMessage by rememberUpdatedState(onMessage)
     // Survives the activity being recreated while the system picker is open.
     var pendingIds by rememberSaveable { mutableStateOf(listOf<String>()) }
+    var pendingWithResponses by rememberSaveable { mutableStateOf(false) }
 
     fun written(ok: Boolean) = onMessage(context.getString(if (ok) R.string.msg_exported else R.string.err_write))
 
     val jsonLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(SurvixFormat.MIME)) { uri ->
         val surveys = surveysById(pendingIds)
         if (uri != null && surveys.isNotEmpty()) {
-            scope.launch { written(SurveyFiles.write(context, uri, SurvixFormat.encode(surveys))) }
+            val responses = if (pendingWithResponses) responsesById(pendingIds) else emptyList()
+            scope.launch { written(SurveyFiles.write(context, uri, SurvixFormat.encode(surveys, responses))) }
+        }
+    }
+    val csvLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(ResponseCsv.MIME)) { uri ->
+        val survey = surveysById(pendingIds).firstOrNull()
+        val set = responsesById(pendingIds).firstOrNull()
+        if (uri != null && survey != null && set != null) {
+            scope.launch { written(SurveyFiles.write(context, uri, ResponseCsv.render(set, survey, context.csvLabels()))) }
         }
     }
     val markdownLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/markdown")) { uri ->
@@ -90,7 +111,7 @@ fun rememberExporter(
         if (uri != null) {
             scope.launch {
                 when (val result = SurveyFiles.read(context, uri)) {
-                    is ImportResult.Ok -> onImported(result.surveys)
+                    is ImportResult.Ok -> onImported(result.surveys, result.responses)
                     is ImportResult.Failed -> onMessage(context.getString(result.problem.message))
                 }
             }
@@ -101,9 +122,14 @@ fun rememberExporter(
         Exporter(
             context = context,
             scope = scope,
-            startJson = { name, ids ->
+            startJson = { name, ids, withResponses ->
                 pendingIds = ids
+                pendingWithResponses = withResponses
                 jsonLauncher.launch(name)
+            },
+            startCsv = { name, id ->
+                pendingIds = listOf(id)
+                csvLauncher.launch(name)
             },
             startMarkdown = { name, id ->
                 pendingIds = listOf(id)
