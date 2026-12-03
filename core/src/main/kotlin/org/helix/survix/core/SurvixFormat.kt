@@ -32,13 +32,13 @@ enum class FormatError {
     /** Not JSON at all (or empty). */
     NOT_JSON,
 
-    /** JSON, but not a Survix file. */
+    /** JSON, but not a survix file. */
     NOT_SURVIX,
 
-    /** Written by a newer Survix: update the app to open it. */
+    /** Written by a newer survix: update the app to open it. */
     NEWER_VERSION,
 
-    /** A Survix file whose content is damaged. */
+    /** A survix file whose content is damaged. */
     INVALID,
 
     /** A valid file that holds no survey. */
@@ -46,7 +46,7 @@ enum class FormatError {
 }
 
 class SurvixFormatException(val error: FormatError, cause: Throwable? = null) :
-    Exception("Unreadable Survix file: $error", cause)
+    Exception("Unreadable survix file: $error", cause)
 
 object SurvixFormat {
     const val FORMAT = "survix"
@@ -83,7 +83,7 @@ object SurvixFormat {
      * Reads a file. Also accepts a bare survey object without the envelope, so a survey
      * pasted from elsewhere still opens. Every survey returned has been [sanitized].
      *
-     * @throws SurvixFormatException when the text is not a readable Survix file.
+     * @throws SurvixFormatException when the text is not a readable survix file.
      */
     fun decodeDocument(text: String): Decoded {
         val root = try {

@@ -86,10 +86,10 @@
     <string name="err_save">Could not save on this phone. Check the free space.</string>
     <string name="err_read">Could not read this file.</string>
     <string name="err_too_big">This file is too large to be a survey.</string>
-    <string name="err_not_json">This file is not a Survix survey (it is not JSON).</string>
-    <string name="err_not_survix">This JSON file is not a Survix survey.</string>
-    <string name="err_newer">This survey was made with a newer version of Survix. Update the app to open it.</string>
-    <string name="err_invalid">This Survix file is damaged.</string>
+    <string name="err_not_json">This file is not a survix survey (it is not JSON).</string>
+    <string name="err_not_survix">This JSON file is not a survix survey.</string>
+    <string name="err_newer">This survey was made with a newer version of survix. Update the app to open it.</string>
+    <string name="err_invalid">This survix file is damaged.</string>
     <string name="err_empty">This file holds no survey.</string>
     <string name="err_no_share_app">No app can receive this file.</string>
     <string name="share_title">Share “%1$s”</string>
@@ -205,7 +205,7 @@
     <string name="settings_appearance">Appearance</string>
     <string name="settings_language">Language</string>
     <string name="settings_data">Your data</string>
-    <string name="settings_data_text">Your surveys are saved only on this phone. Survix has no Internet access: nothing leaves unless you export or share it.</string>
+    <string name="settings_data_text">Your surveys are saved only on this phone. survix has no Internet access: nothing leaves unless you export or share it.</string>
     <string name="settings_data_count">%1$s saved.</string>
     <string name="settings_about">About</string>
     <string name="settings_about_text">Free and open source software that works offline, with no account, no ads and no tracking.</string>

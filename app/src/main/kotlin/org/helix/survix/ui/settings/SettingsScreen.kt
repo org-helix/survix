@@ -52,10 +52,10 @@ import org.helix.survix.ui.components.HelixCard
 import org.helix.survix.ui.components.HelixMark
 import org.helix.survix.ui.theme.Helix
 
-/** Survix source code, linked from Settings → About. */
+/** survix source code, linked from Settings → About. */
 const val SOURCE_URL = "https://github.com/org-helix/survix"
 
-/** Helix, the organisation Survix belongs to. */
+/** Helix, the organisation survix belongs to. */
 const val HELIX_URL = "https://github.com/org-helix"
 
 @Composable

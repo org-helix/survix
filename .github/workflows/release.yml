@@ -111,7 +111,7 @@ jobs:
           if [ "$GITHUB_REF_TYPE" = tag ]; then
             # The tag was pushed: publish it as it is.
             gh release create "$GITHUB_REF_NAME" dist/survix-android.apk \
-              --title "Survix $GITHUB_REF_NAME" \
+              --title "survix $GITHUB_REF_NAME" \
               "${notes[@]}" \
               --verify-tag
           else
@@ -122,6 +122,6 @@ jobs:
             fi
             gh release create "$VERSION" dist/survix-android.apk \
               --target "$GITHUB_SHA" \
-              --title "Survix $VERSION" \
+              --title "survix $VERSION" \
               "${notes[@]}"
           fi

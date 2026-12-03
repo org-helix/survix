@@ -1,6 +1,6 @@
-Survix permet d’écrire des sondages sur un téléphone Android, bloc par bloc, de les garder sur le téléphone et de les exporter pour les utiliser ailleurs.
+survix permet d’écrire des sondages sur un téléphone Android, bloc par bloc, de les garder sur le téléphone et de les exporter pour les utiliser ailleurs.
 
-Survix est un projet Helix. Helix fait des logiciels libres et open source pour tous les usages, développeurs d’abord : des applis natives et légères, sans compte ni pistage. Comme toutes les applications Helix, Survix est gratuit, open source et pensé pour fonctionner hors ligne.
+survix est un projet Helix. Helix fait des logiciels libres et open source pour tous les usages, développeurs d’abord : des applis natives et légères, sans compte ni pistage. Comme toutes les applications Helix, survix est gratuit, open source et pensé pour fonctionner hors ligne.
 
 <b>Ce que vous pouvez faire</b>
 <ul>
@@ -14,6 +14,6 @@ Survix est un projet Helix. Helix fait des logiciels libres et open source pour 
 </ul>
 
 <b>Vos données restent chez vous</b>
-Survix n’a pas la permission d’accéder à Internet : pas de compte, pas de publicité, pas de pistage. Les sondages et leurs réponses ne quittent le téléphone que si vous les exportez ou les partagez, et ils sont inclus dans la sauvegarde du téléphone.
+survix n’a pas la permission d’accéder à Internet : pas de compte, pas de publicité, pas de pistage. Les sondages et leurs réponses ne quittent le téléphone que si vous les exportez ou les partagez, et ils sont inclus dans la sauvegarde du téléphone.
 
 Android 7.0 ou plus récent.

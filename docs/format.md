@@ -1,6 +1,6 @@
 # The `.survix.json` file format
 
-Survix stores and exports surveys as readable, versioned JSON. A stored survey (in the
+survix stores and exports surveys as readable, versioned JSON. A stored survey (in the
 app's private storage, one file per survey) and an exported one are the same file, so any
 tool that reads JSON can reuse a survey, and any file following this page can be imported.
 
@@ -18,7 +18,7 @@ tool that reads JSON can reuse a survey, and any file following this page can be
 | Field | Type | Meaning |
 |---|---|---|
 | `format` | string | Always `"survix"`. |
-| `version` | integer | Format version. Survix refuses files with a higher version than it knows, and says the app needs updating. |
+| `version` | integer | Format version. survix refuses files with a higher version than it knows, and says the app needs updating. |
 | `surveys` | array | One or more surveys. "Export all" writes every survey into one file. |
 | `responses` | array | Since version 2, optional. The responses collected for these surveys (see [Responses](#responses)). Written by "Export all" and by "Export with responses"; a survey exported on its own, or shared, carries none. |
 
@@ -52,7 +52,7 @@ Every block has an `id` and a `type`. Every block except `section` is a question
 | `number` | `min`, `max` (optional numbers), `unit`. |
 | `date` | — |
 
-When reading a file, Survix repairs what it safely can: blank or duplicated ids get new ones,
+When reading a file, survix repairs what it safely can: blank or duplicated ids get new ones,
 a `rating.max` outside 2–10 is clamped, and number bounds given in the wrong order are swapped.
 
 ## Responses

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- French is the default language, as in other Helix apps. English lives in values-en. -->
 <resources>
-    <string name="app_name" translatable="false">Survix</string>
+    <string name="app_name" translatable="false">survix</string>
 
     <!-- Common -->
     <string name="back">Retour</string>
@@ -97,10 +97,10 @@
     <string name="err_save">Impossible d’enregistrer sur ce téléphone. Vérifiez l’espace libre.</string>
     <string name="err_read">Impossible de lire ce fichier.</string>
     <string name="err_too_big">Ce fichier est trop volumineux pour être un sondage.</string>
-    <string name="err_not_json">Ce fichier n’est pas un sondage Survix (il n’est pas au format JSON).</string>
-    <string name="err_not_survix">Ce fichier JSON n’est pas un sondage Survix.</string>
-    <string name="err_newer">Ce sondage a été créé avec une version plus récente de Survix. Mettez l’application à jour pour l’ouvrir.</string>
-    <string name="err_invalid">Ce fichier Survix est endommagé.</string>
+    <string name="err_not_json">Ce fichier n’est pas un sondage survix (il n’est pas au format JSON).</string>
+    <string name="err_not_survix">Ce fichier JSON n’est pas un sondage survix.</string>
+    <string name="err_newer">Ce sondage a été créé avec une version plus récente de survix. Mettez l’application à jour pour l’ouvrir.</string>
+    <string name="err_invalid">Ce fichier survix est endommagé.</string>
     <string name="err_empty">Ce fichier ne contient aucun sondage.</string>
     <string name="err_no_share_app">Aucune application ne peut recevoir ce fichier.</string>
     <string name="share_title">Partager « %1$s »</string>
@@ -217,7 +217,7 @@
     <string name="settings_appearance">Apparence</string>
     <string name="settings_language">Langue</string>
     <string name="settings_data">Vos données</string>
-    <string name="settings_data_text">Vos sondages sont enregistrés uniquement sur ce téléphone. Survix n’a pas accès à Internet : rien ne sort sans que vous l’exportiez ou le partagiez.</string>
+    <string name="settings_data_text">Vos sondages sont enregistrés uniquement sur ce téléphone. survix n’a pas accès à Internet : rien ne sort sans que vous l’exportiez ou le partagiez.</string>
     <string name="settings_data_count">%1$s enregistrés.</string>
     <string name="settings_about">À propos</string>
     <string name="settings_about_text">Un logiciel libre et open source qui marche hors ligne, sans compte, sans publicité ni pistage.</string>

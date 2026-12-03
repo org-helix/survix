@@ -40,7 +40,7 @@ import org.helix.survix.ui.settings.ThemeChoices
 import org.helix.survix.ui.theme.Helix
 
 /**
- * First launch: what Survix is, then the language and the look, both applied live.
+ * First launch: what survix is, then the language and the look, both applied live.
  * Not shown again once completed; both choices stay in Settings.
  */
 @Composable

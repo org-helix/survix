@@ -9,7 +9,7 @@ SourceCode: https://github.com/org-helix/survix
 IssueTracker: https://github.com/org-helix/survix/issues
 Changelog: https://github.com/org-helix/survix/releases
 
-AutoName: Survix
+AutoName: survix
 
 RepoType: git
 Repo: https://github.com/org-helix/survix.git

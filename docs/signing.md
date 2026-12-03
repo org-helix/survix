@@ -1,8 +1,8 @@
-# Signing Survix releases
+# Signing survix releases
 
-Android only installs an update over an app signed with the **same key**. Survix 0.1.0 was signed
+Android only installs an update over an app signed with the **same key**. survix 0.1.0 was signed
 with a temporary key; from 0.2.0 on, every release is signed with one permanent key. Losing that
-key means no update can ever be installed over Survix again: keep it, and its passwords, in two
+key means no update can ever be installed over survix again: keep it, and its passwords, in two
 safe places (a password manager and an offline copy).
 
 ## Create the key (once)

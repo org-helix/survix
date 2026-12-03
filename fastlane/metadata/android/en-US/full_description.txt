@@ -1,6 +1,6 @@
-Survix lets you write surveys on an Android phone, block by block, keep them on the phone and export them to use elsewhere.
+survix lets you write surveys on an Android phone, block by block, keep them on the phone and export them to use elsewhere.
 
-Survix is a Helix project. Helix makes free, open source software for every use, developers first: native, light apps with no account and no tracking. Like every Helix app, Survix is free, open source and built to work offline first.
+survix is a Helix project. Helix makes free, open source software for every use, developers first: native, light apps with no account and no tracking. Like every Helix app, survix is free, open source and built to work offline first.
 
 <b>What you can do</b>
 <ul>
@@ -14,6 +14,6 @@ Survix is a Helix project. Helix makes free, open source software for every use,
 </ul>
 
 <b>Your data stays with you</b>
-Survix has no Internet permission: no account, no ads, no tracking. Surveys and their responses only leave the phone when you export or share them, and they are included in the phone's own backup.
+survix has no Internet permission: no account, no ads, no tracking. Surveys and their responses only leave the phone when you export or share them, and they are included in the phone's own backup.
 
 Android 7.0 or newer.

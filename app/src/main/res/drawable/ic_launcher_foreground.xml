@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Survix mark: a survey card in Pale Amber with three answer rows, the first one ticked
+  survix mark: a survey card in Pale Amber with three answer rows, the first one ticked
   in Helix Red. Pixel-aligned like the Helix logo, inside the 66 dp safe zone.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
